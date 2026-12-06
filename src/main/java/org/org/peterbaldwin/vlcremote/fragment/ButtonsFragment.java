@@ -230,7 +230,7 @@ public final class ButtonsFragment extends MediaFragment implements View.OnClick
     private class StatusReceiver extends BroadcastReceiver {
         @Override
         public void onReceive(Context context, Intent intent) {
-            Status status = (Status) intent.getSerializableExtra(Intents.EXTRA_STATUS);
+            Status status = Intents.getStatus(intent);
             onStatusChanged(status);
         }
     }

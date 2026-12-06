@@ -148,7 +148,7 @@ public class ArtFragment extends MediaFragment implements LoaderCallbacks<Drawab
             }
             String action = intent.getAction();
             if (Intents.ACTION_STATUS.equals(action)) {
-                Status status = (Status) intent.getSerializableExtra(Intents.EXTRA_STATUS);
+                Status status = Intents.getStatus(intent);
                 onStatusChanged(status);
             }
         }

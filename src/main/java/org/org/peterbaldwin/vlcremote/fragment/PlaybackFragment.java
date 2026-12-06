@@ -235,8 +235,9 @@ public class PlaybackFragment extends MediaFragment implements View.OnClickListe
         @Override
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
+            android.util.Log.d("PlaybackFragment", "StatusReceiver onReceive action: " + action);
             if (Intents.ACTION_STATUS.equals(action)) {
-                Status status = (Status) intent.getSerializableExtra(Intents.EXTRA_STATUS);
+                Status status = Intents.getStatus(intent);
                 onStatusChanged(status);
             }
         }

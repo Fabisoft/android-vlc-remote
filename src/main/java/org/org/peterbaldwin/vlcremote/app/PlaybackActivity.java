@@ -746,7 +746,7 @@ public class PlaybackActivity extends FragmentActivity implements TabHost.OnTabC
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             if (Intents.ACTION_STATUS.equals(action)) {
-                Status status = (Status) intent.getSerializableExtra(Intents.EXTRA_STATUS);
+                Status status = Intents.getStatus(intent);
                 if(!TextUtils.equals(mLastFileName, status.getTrack().getName())) {
                     mLastFileName = status.getTrack().getName();
                     Preferences.get(PlaybackActivity.this).resetPresetDelay();
@@ -757,7 +757,7 @@ public class PlaybackActivity extends FragmentActivity implements TabHost.OnTabC
                 }
                 onVolumeChanged(status.getVolume());
             } else if (Intents.ACTION_ERROR.equals(action)) {
-                Throwable t = (Throwable) intent.getSerializableExtra(Intents.EXTRA_THROWABLE);
+                Throwable t = Intents.getThrowable(intent);
                 if(t != null && !XmlContentHandler.ERROR_INVALID_XML.equals(t.getMessage())) {
                     lastResponseError = true;
                 }

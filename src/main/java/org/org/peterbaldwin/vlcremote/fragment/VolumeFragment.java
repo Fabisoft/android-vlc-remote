@@ -92,7 +92,7 @@ public class VolumeFragment extends MediaFragment implements SeekBar.OnSeekBarCh
         public void onReceive(Context context, Intent intent) {
             String action = intent.getAction();
             if (Intents.ACTION_STATUS.equals(action)) {
-                Status status = (Status) intent.getSerializableExtra(Intents.EXTRA_STATUS);
+                Status status = Intents.getStatus(intent);
                 onVolumeChanged(status.getVolume());
             }
         }

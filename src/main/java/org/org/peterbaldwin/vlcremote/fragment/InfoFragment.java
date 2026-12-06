@@ -131,7 +131,7 @@ public class InfoFragment extends Fragment {
             String action = intent.getAction();
             if (Intents.ACTION_STATUS.equals(action)) {
                 // TODO: Filter by authority
-                Status status = (Status) intent.getSerializableExtra(Intents.EXTRA_STATUS);
+                Status status = Intents.getStatus(intent);
                 onStatusChanged(context, status);
             }
         }

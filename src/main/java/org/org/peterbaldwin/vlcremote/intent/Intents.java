@@ -123,6 +123,24 @@ public final class Intents {
         return i;
     }
 
+    @SuppressWarnings("deprecation")
+    public static Status getStatus(Intent intent) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            return intent.getSerializableExtra(EXTRA_STATUS, Status.class);
+        } else {
+            return (Status) intent.getSerializableExtra(EXTRA_STATUS);
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    public static Throwable getThrowable(Intent intent) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            return intent.getSerializableExtra(EXTRA_THROWABLE, Throwable.class);
+        } else {
+            return (Throwable) intent.getSerializableExtra(EXTRA_THROWABLE);
+        }
+    }
+
     private Intents() {
     }
 }

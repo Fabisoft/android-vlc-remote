@@ -6,6 +6,9 @@ local.properties
 private/
 /nbandroid/
 
+# IDE
+.idea/
+
 # Gradle
 .gradle/
 build/
